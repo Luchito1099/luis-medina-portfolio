@@ -74,7 +74,7 @@ export function Contact() {
       <footer className="border-t border-white/15">
         <div className="wrap flex flex-col gap-3 py-7 pb-24 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p><span className="text-white"><Logo /></span><span className="ml-4">{t.intro.tagline}</span></p>
-          <p>© {new Date().getFullYear()} {site.name}. {t.footer.rights} <a href="#top" className="ml-3 text-white hover:text-[#8FB4FF]">{t.footer.top}</a></p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-2"><span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span><a href="#top" className="inline-flex min-h-[44px] items-center text-white hover:text-[#8FB4FF]">{t.footer.top} ↑</a></p>
         </div>
       </footer>
     </section>

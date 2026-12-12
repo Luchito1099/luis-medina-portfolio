@@ -132,10 +132,10 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
-  // Show the quick dock once the index has scrolled out of view.
+  // Show the quick dock only after the index has scrolled out of view above (not before reaching it).
   useEffect(() => {
     const el = sectionRef.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => setDocked(!e.isIntersecting), { threshold: 0 });
+    const io = new IntersectionObserver(([e]) => setDocked(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
     io.observe(el); return () => io.disconnect();
   }, []);
 
@@ -155,13 +155,16 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
         <div className="wrap">
           <div className="flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between">
             <h2 className="label text-ink">{t.projects.title} <span className="text-muted">({String(projects.length).padStart(2, '0')})</span></h2>
-            <div className="-mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t.projects.title}>
+            <div className="relative -mx-5 sm:mx-0">
+            <div className="flex gap-2 overflow-x-auto px-5 pr-12 [scrollbar-width:none] sm:flex-wrap sm:px-0 sm:pr-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label={t.projects.title}>
               {filters.map((f) => (
                 <button key={f.id} onClick={() => setFilter(f.id)} aria-pressed={filter === f.id}
                   className={`min-h-[40px] shrink-0 rounded-[4px] border px-3 text-sm font-medium transition-colors ${filter === f.id ? 'border-ink bg-ink text-bg' : 'border-line text-muted hover:border-ink hover:text-ink'}`}>
                   {f.text} <span className="font-mono text-xs opacity-70">{f.count}</span>
                 </button>
               ))}
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-bg to-transparent sm:hidden" aria-hidden="true" />
             </div>
           </div>
           <div className="grid border-t border-line lg:grid-cols-[1.15fr_0.85fr]">
