@@ -1,0 +1,24 @@
+# Production on a server that already runs Traefik (ports 80/443).
+# Usage: cp .env.example .env  (adjust values)  then
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+services:
+  portfolio:
+    ports: !reset []
+    networks: [proxy]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK}
+      - traefik.http.routers.portfolio-http.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.portfolio-http.entrypoints=${TRAEFIK_HTTP_ENTRYPOINT}
+      - traefik.http.routers.portfolio-http.middlewares=portfolio-https
+      - traefik.http.middlewares.portfolio-https.redirectscheme.scheme=https
+      - traefik.http.routers.portfolio.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.portfolio.entrypoints=${TRAEFIK_HTTPS_ENTRYPOINT}
+      - traefik.http.routers.portfolio.tls=true
+      - traefik.http.routers.portfolio.tls.certresolver=${TRAEFIK_CERTRESOLVER}
+      - traefik.http.services.portfolio.loadbalancer.server.port=80
+
+networks:
+  proxy:
+    name: ${TRAEFIK_NETWORK}
+    external: true

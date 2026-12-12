@@ -1,6 +1,6 @@
 # Luis Medina — Personal portfolio
 
-**Live:** https://luchito1099.github.io/luis-medina-portfolio/
+**Live:** https://portfolio.conluismz.com (mirror: https://luchito1099.github.io/luis-medina-portfolio/)
 
 React + TypeScript + Tailwind CSS + Framer Motion + Lucide. Single page, Spanish (default) and English. The page opens on the project index; each project has its own case study and a direct link (`#project-id`).
 
@@ -39,6 +39,16 @@ docker compose down
 ```
 
 The image builds the site with Node and serves `dist/` with nginx.
+
+### Production (server with Traefik)
+
+```bash
+git clone https://github.com/Luchito1099/luis-medina-portfolio.git && cd luis-medina-portfolio
+cp .env.example .env   # set the Traefik network, entrypoints and certresolver
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+```
+
+DNS: an `A` record `portfolio` → the server IP. Traefik issues the HTTPS certificate.
 
 ## Deploy
 
