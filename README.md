@@ -30,6 +30,16 @@ The build uses relative paths, so `dist/` can be hosted on any static host or su
 
 Content texts are objects with `en` and `es`. Fill both.
 
+## Docker
+
+```bash
+docker compose up -d --build   # http://localhost:8080
+PORT=3000 docker compose up -d --build   # another port
+docker compose down
+```
+
+The image builds the site with Node and serves `dist/` with nginx.
+
 ## Deploy
 
 GitHub Pages serves the `gh-pages` branch. To publish changes:

@@ -1,0 +1,8 @@
+services:
+  portfolio:
+    build: .
+    image: luis-medina-portfolio
+    container_name: luis-medina-portfolio
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
