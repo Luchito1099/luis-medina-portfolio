@@ -77,7 +77,7 @@ export function Method() {
             <h3 className="mt-2 text-xl font-medium tracking-tight">{l(s.title)}</h3>
             <p className="mt-2 text-sm font-medium leading-snug">{l(s.summary)}</p>
             <p className="mt-2 text-sm leading-relaxed text-muted">{l(s.detail)}</p>
-            {i < process.length - 1 && <ArrowRight size={16} className="absolute -top-[9px] right-0 hidden bg-white pl-1 text-ink xl:block" aria-hidden="true" />}
+            {i < process.length - 1 && <ArrowRight size={16} className="absolute -top-[9px] right-0 hidden bg-bg pl-1 text-ink xl:block" aria-hidden="true" />}
           </li>
         ))}
       </ol>

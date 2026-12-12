@@ -1,9 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      colors: { bg: '#FFFFFF', soft: '#F4F6F8', ink: '#17191D', muted: '#5F6877', accent: '#2869E8', line: '#E7EAF0', rule: '#17191D' },
+      // Each color is a CSS variable (RGB channels) so light and dark themes swap in src/index.css.
+      colors: Object.fromEntries(['bg', 'soft', 'ink', 'muted', 'accent', 'line', 'rule'].map((c) => [c, `rgb(var(--c-${c}) / <alpha-value>)`])),
       fontFamily: {
         sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],

@@ -10,7 +10,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
 function Status({ status }: { status: ProjectStatus }) {
   const { t } = useLang();
-  const dot = { implemented: 'bg-ink', prototype: 'bg-accent', concept: 'border border-muted bg-white' }[status];
+  const dot = { implemented: 'bg-ink', prototype: 'bg-accent', concept: 'border border-muted bg-bg' }[status];
   return <span className="label inline-flex items-center gap-2 text-ink"><span className={`h-2 w-2 rounded-full ${dot}`} />{t.projects.status[status]}</span>;
 }
 
@@ -60,9 +60,9 @@ function CaseStudy({ index, onClose, onGo }: { index: number; onClose: () => voi
   );
   return (
     <motion.div role="dialog" aria-modal="true" aria-labelledby="case-title" ref={scroller}
-      className="fixed inset-0 z-50 overflow-y-auto bg-white"
+      className="fixed inset-0 z-50 overflow-y-auto bg-bg"
       initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
-      <div className="sticky top-0 z-10 border-b border-line bg-white/95 backdrop-blur">
+      <div className="sticky top-0 z-10 border-b border-line bg-bg/95 backdrop-blur">
         <div className="wrap flex h-[60px] items-center justify-between gap-3">
           <button ref={closeRef} onClick={onClose} className="flex min-h-[44px] items-center gap-2 text-sm font-medium hover:text-accent">
             <X size={18} />{t.projects.back}
@@ -101,9 +101,9 @@ function CaseStudy({ index, onClose, onGo }: { index: number; onClose: () => voi
           <Block n="B" title={t.projects.problem} text={l(p.problem)} />
           <Block n="C" title={t.projects.solution} text={l(p.solution)} />
         </div>
-        <button onClick={() => onGo(next)} className="group mt-12 flex w-full items-center justify-between gap-6 border border-ink p-6 text-left transition-colors hover:bg-ink hover:text-white sm:p-9">
+        <button onClick={() => onGo(next)} className="group mt-12 flex w-full items-center justify-between gap-6 border border-ink p-6 text-left transition-colors hover:bg-ink hover:text-bg sm:p-9">
           <span>
-            <span className="label group-hover:text-white/70">{t.projects.next} — LM—{num(next)}</span>
+            <span className="label group-hover:text-bg/70">{t.projects.next} — LM—{num(next)}</span>
             <span className="mt-2 block text-2xl font-medium tracking-tight sm:text-4xl">{l(projects[next].name)}</span>
           </span>
           <ArrowRight size={28} className="shrink-0" />
@@ -158,7 +158,7 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
             <div className="-mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t.projects.title}>
               {filters.map((f) => (
                 <button key={f.id} onClick={() => setFilter(f.id)} aria-pressed={filter === f.id}
-                  className={`min-h-[40px] shrink-0 rounded-[4px] border px-3 text-sm font-medium transition-colors ${filter === f.id ? 'border-ink bg-ink text-white' : 'border-line text-muted hover:border-ink hover:text-ink'}`}>
+                  className={`min-h-[40px] shrink-0 rounded-[4px] border px-3 text-sm font-medium transition-colors ${filter === f.id ? 'border-ink bg-ink text-bg' : 'border-line text-muted hover:border-ink hover:text-ink'}`}>
                   {f.text} <span className="font-mono text-xs opacity-70">{f.count}</span>
                 </button>
               ))}
@@ -174,7 +174,7 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
                       className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-6 text-left sm:gap-7 sm:py-8 lg:pr-8">
                       <span className={`font-mono text-sm tabular-nums ${on ? 'text-accent' : 'text-muted'}`}>{num(i)}</span>
                       <span>
-                        <span className={`block text-2xl font-medium tracking-tight transition-colors sm:text-[2.1rem] sm:leading-tight ${on ? 'text-ink' : 'text-ink lg:text-muted'} group-hover:text-ink`}>{l(p.name)}</span>
+                        <span className={`block text-2xl font-medium tracking-tight transition-colors sm:text-[2.1rem] sm:leading-tight text-ink`}>{l(p.name)}</span>
                         <span className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
                           <span className="label">{l(p.category)}</span><Status status={p.status} />
                         </span>
@@ -208,12 +208,12 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
       <AnimatePresence>
         {docked && openIdx === null && (
           <motion.nav aria-label={t.projects.jump} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
-            className="fixed inset-x-0 bottom-4 z-30 mx-auto flex w-max max-w-[calc(100vw-24px)] items-center gap-1 rounded-[6px] bg-ink p-1.5 text-white shadow-xl">
+            className="fixed inset-x-0 bottom-4 z-30 mx-auto flex w-max max-w-[calc(100vw-24px)] items-center gap-1 rounded-[6px] bg-ink p-1.5 text-bg shadow-xl">
             <a href="#projects" className="flex min-h-[44px] items-center px-3 text-sm font-medium">{t.projects.title}</a>
-            <span className="h-5 w-px bg-white/20" />
+            <span className="h-5 w-px bg-bg/20" />
             {projects.map((p, i) => (
               <button key={p.id} onClick={() => go(i)} title={l(p.name)} aria-label={l(p.name)}
-                className="flex h-11 w-11 items-center justify-center rounded-[4px] font-mono text-sm text-white/80 transition-colors hover:bg-accent hover:text-white">{num(i)}</button>
+                className="flex h-11 w-11 items-center justify-center rounded-[4px] font-mono text-sm text-bg/80 transition-colors hover:bg-accent hover:text-bg">{num(i)}</button>
             ))}
           </motion.nav>
         )}

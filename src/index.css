@@ -3,10 +3,20 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --c-bg: 255 255 255; --c-soft: 244 246 248; --c-ink: 23 25 29; --c-muted: 78 86 100;
+    --c-accent: 40 105 232; --c-line: 228 231 237; --c-rule: 23 25 29;
+    color-scheme: light;
+  }
+  .dark {
+    --c-bg: 14 16 19; --c-soft: 23 26 31; --c-ink: 232 234 237; --c-muted: 160 168 182;
+    --c-accent: 110 156 245; --c-line: 40 44 51; --c-rule: 70 76 87;
+    color-scheme: dark;
+  }
   html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { @apply bg-bg font-sans text-ink antialiased; }
-  ::selection { background: #17191D; color: #fff; }
-  :focus-visible { outline: 2px solid #2869E8; outline-offset: 3px; }
+  body { @apply bg-bg font-sans text-ink antialiased transition-colors duration-300; }
+  ::selection { background: rgb(var(--c-ink)); color: rgb(var(--c-bg)); }
+  :focus-visible { outline: 2px solid rgb(var(--c-accent)); outline-offset: 3px; }
 }
 
 @layer components {
@@ -15,10 +25,13 @@
   .label { @apply font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted; }
   .h2 { @apply text-3xl font-medium tracking-tight sm:text-[2.75rem] sm:leading-[1.05]; text-wrap: balance; }
   .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] px-5 text-sm font-medium transition-colors; }
-  .btn-ink { @apply btn bg-ink text-white hover:bg-accent; }
-  .btn-line { @apply btn border border-ink bg-white text-ink hover:bg-ink hover:text-white; }
+  .btn-ink { @apply btn bg-ink text-bg hover:bg-accent; }
+  .btn-line { @apply btn border border-ink bg-bg text-ink hover:bg-ink hover:text-bg; }
   .link { @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-accent; }
 }
+
+/* The SVG mockups are drawn in light colors; invert them for the dark theme. */
+.dark .mockup { filter: invert(0.92) hue-rotate(180deg); }
 
 @keyframes dash { to { stroke-dashoffset: -24; } }
 .flow { stroke-dasharray: 4 8; animation: dash 1.6s linear infinite; }

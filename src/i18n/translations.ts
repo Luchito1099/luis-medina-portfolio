@@ -6,7 +6,7 @@ const es = {
     title: 'Luis Medina — Automatización, Ingeniería de Datos, Software e IA',
     description: 'Luis Medina construye sistemas inteligentes para problemas reales de negocio mediante datos, automatización, software e inteligencia artificial.',
   },
-  nav: { projects: 'Proyectos', profile: 'Perfil', method: 'Método', contact: 'Contacto', language: 'Idioma' },
+  nav: { projects: 'Proyectos', profile: 'Perfil', method: 'Método', contact: 'Contacto', language: 'Idioma', toDark: 'Activar modo noche', toLight: 'Activar modo día' },
   intro: {
     role: 'Automatización · Datos · Software · IA',
     title: 'Construyo sistemas inteligentes para problemas reales.',
@@ -54,7 +54,7 @@ const en: Dictionary = {
     title: 'Luis Medina — Business Automation, Data Engineering, Software & AI',
     description: 'Luis Medina builds intelligent systems for real-world business problems through data, automation, software and artificial intelligence.',
   },
-  nav: { projects: 'Projects', profile: 'Profile', method: 'Method', contact: 'Contact', language: 'Language' },
+  nav: { projects: 'Projects', profile: 'Profile', method: 'Method', contact: 'Contact', language: 'Language', toDark: 'Switch to night mode', toLight: 'Switch to day mode' },
   intro: {
     role: 'Automation · Data · Software · AI',
     title: 'Building intelligent systems for real-world problems.',

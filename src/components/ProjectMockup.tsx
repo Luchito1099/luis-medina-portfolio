@@ -5,7 +5,7 @@ const INK = '#17191D', LINE = '#E7EAF0', SOFT = '#F4F6F8', BLUE = '#2869E8', GRE
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
-    <svg viewBox="0 0 480 300" className="h-auto w-full" aria-hidden="true">
+    <svg viewBox="0 0 480 300" className="mockup h-auto w-full" aria-hidden="true">
       <rect x="0.5" y="0.5" width="479" height="299" rx="6" fill="#fff" stroke={LINE} />
       <circle cx="22" cy="20" r="4" fill={LINE} /><circle cx="36" cy="20" r="4" fill={LINE} /><circle cx="50" cy="20" r="4" fill={LINE} />
       <line x1="0" y1="40" x2="480" y2="40" stroke={LINE} />

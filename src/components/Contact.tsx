@@ -29,7 +29,7 @@ export function Contact() {
   const links = [{ href: site.linkedin, label: 'LinkedIn' }, { href: site.github, label: 'GitHub' }].filter((x) => x.href);
 
   return (
-    <section id="contact" className="bg-ink text-white">
+    <section id="contact" className="bg-[#17191D] text-white dark:border-t dark:border-line">
       <div className="wrap grid gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-20">
         <div>
           <p className="label text-white/60"><span className="mr-3 text-[#8FB4FF]">06</span>{t.contact.label}</p>
@@ -55,15 +55,15 @@ export function Contact() {
           <label className="mt-5 block text-sm font-medium">{t.contact.message}
             <textarea className={`${field} min-h-[160px] resize-y`} value={form.message} onChange={set('message')} placeholder={t.contact.placeholderMsg} required />
           </label>
-          <button type="submit" className="btn mt-6 w-full bg-white text-ink hover:bg-accent hover:text-white sm:w-auto">{t.contact.submit}<ArrowUpRight size={16} /></button>
+          <button type="submit" className="btn mt-6 w-full bg-white text-[#17191D] hover:bg-[#2869E8] hover:text-white sm:w-auto">{t.contact.submit}<ArrowUpRight size={16} /></button>
           <div aria-live="polite">
             {state === 'error' && <p className="mt-4 text-sm font-medium text-[#FFB4AB]">{t.contact.required}</p>}
             {state === 'ready' && (
               <div className="mt-5 border border-white/20 p-4">
                 <p className="text-sm font-medium">{t.contact.ready}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {mailto && <a href={mailto} className="btn border border-white/40 text-white hover:bg-white hover:text-ink"><Mail size={16} />{t.contact.open}</a>}
-                  <button type="button" onClick={copy} className="btn border border-white/40 text-white hover:bg-white hover:text-ink">{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? t.contact.copied : t.contact.copy}</button>
+                  {mailto && <a href={mailto} className="btn border border-white/40 text-white hover:bg-white hover:text-[#17191D]"><Mail size={16} />{t.contact.open}</a>}
+                  <button type="button" onClick={copy} className="btn border border-white/40 text-white hover:bg-white hover:text-[#17191D]">{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? t.contact.copied : t.contact.copy}</button>
                 </div>
                 {site.email && <p className="mt-3 text-sm text-white/70">{t.contact.emailLabel}: {site.email}</p>}
               </div>
