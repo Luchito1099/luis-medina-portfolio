@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  ::selection { background: #17191D; color: #fff; }
+  :focus-visible { outline: 2px solid #2869E8; outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  /* Small technical label: mono, uppercase, tracked. */
+  .label { @apply font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted; }
+  .h2 { @apply text-3xl font-medium tracking-tight sm:text-[2.75rem] sm:leading-[1.05]; text-wrap: balance; }
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] px-5 text-sm font-medium transition-colors; }
+  .btn-ink { @apply btn bg-ink text-white hover:bg-accent; }
+  .btn-line { @apply btn border border-ink bg-white text-ink hover:bg-ink hover:text-white; }
+  .link { @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-accent; }
+}
+
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.flow { stroke-dasharray: 4 8; animation: dash 1.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
