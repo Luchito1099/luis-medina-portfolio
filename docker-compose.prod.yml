@@ -1,5 +1,5 @@
 # Production on a server that already runs Traefik (ports 80/443).
-# Usage: cp .env.example .env  (adjust values)  then
+# Not needed on Coolify. Usage: cp .env.example .env  (adjust values)  then
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 services:
   portfolio:

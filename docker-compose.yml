@@ -1,8 +1,9 @@
+# Base service. No host port here: on a server the proxy (Coolify/Traefik) routes to port 80.
+# Locally, docker compose also loads docker-compose.override.yml, which publishes the port.
 services:
   portfolio:
     build: .
     image: luis-medina-portfolio
-    container_name: luis-medina-portfolio
-    ports:
-      - "${PORT:-8080}:80"
+    expose:
+      - "80"
     restart: unless-stopped

@@ -1,0 +1,5 @@
+# Local only: loaded automatically by `docker compose up`. Coolify ignores it.
+services:
+  portfolio:
+    ports:
+      - "${PORT:-8080}:80"
