@@ -38,7 +38,7 @@ export function Contact() {
           <ul className="mt-10 border-t border-white/15">
             {site.email && (
               <li className="border-b border-white/15"><a href={`mailto:${site.email}`} className="flex min-h-[56px] items-center justify-between gap-4 hover:text-[#8FB4FF]">
-                <span className="label text-white/60">{t.contact.emailLabel}</span><span className="font-medium">{site.email}</span></a></li>
+                <span className="label text-white/60">{t.contact.emailLabel}</span><span className="min-w-0 break-all text-right font-medium">{site.email}</span></a></li>
             )}
             {links.map((x) => (
               <li key={x.label} className="border-b border-white/15"><a href={x.href} target="_blank" rel="noreferrer" className="flex min-h-[56px] items-center justify-between gap-4 hover:text-[#8FB4FF]">

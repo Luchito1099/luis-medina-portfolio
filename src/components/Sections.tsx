@@ -31,9 +31,9 @@ export function Intro() {
     <section id="top" className="wrap pb-12 pt-10 sm:pb-16 sm:pt-16">
       <div className="flex flex-wrap justify-between gap-x-8 gap-y-1">
         <p className="label text-ink">{site.name} — {l(site.location)}</p>
-        <p className="label">{t.intro.role}</p>
+        <p className="label" style={{ textWrap: 'balance' }}>{t.intro.role}</p>
       </div>
-      <h1 className="mt-8 max-w-5xl text-[2.5rem] font-medium leading-[1.02] tracking-tight sm:text-7xl" style={{ textWrap: 'balance' }}>{t.intro.title}</h1>
+      <h1 className="mt-8 max-w-5xl text-[2.5rem] font-medium leading-[1.02] tracking-tight sm:text-6xl md:text-7xl" style={{ textWrap: 'balance' }}>{t.intro.title}</h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{t.intro.body}</p>
     </section>
   );

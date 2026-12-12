@@ -154,7 +154,7 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
       <section id="projects" ref={sectionRef} className="border-t border-rule">
         <div className="wrap">
           <div className="flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between">
-            <h2 className="label text-ink">{t.projects.title} <span className="text-muted">({String(projects.length).padStart(2, '0')})</span></h2>
+            <h2 className="label shrink-0 whitespace-nowrap text-ink">{t.projects.title} <span className="text-muted">({String(projects.length).padStart(2, '0')})</span></h2>
             <div className="relative -mx-5 sm:mx-0">
             <div className="flex gap-2 overflow-x-auto px-5 pr-12 [scrollbar-width:none] sm:flex-wrap sm:px-0 sm:pr-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label={t.projects.title}>
               {filters.map((f) => (
@@ -177,7 +177,7 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
                       className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-6 text-left sm:gap-7 sm:py-8 lg:pr-8">
                       <span className={`font-mono text-sm tabular-nums ${on ? 'text-accent' : 'text-muted'}`}>{num(i)}</span>
                       <span>
-                        <span className={`block text-2xl font-medium tracking-tight transition-colors sm:text-[2.1rem] sm:leading-tight text-ink`}>{l(p.name)}</span>
+                        <span className="block text-2xl font-medium tracking-tight text-ink transition-colors sm:text-[2.1rem] sm:leading-tight lg:text-[1.85rem] xl:text-[2.1rem]" style={{ textWrap: 'balance' }}>{l(p.name).replace(/-/g, '\u2011')}</span>
                         <span className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
                           <span className="label">{l(p.category)}</span><Status status={p.status} />
                         </span>
@@ -211,7 +211,7 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
       <AnimatePresence>
         {docked && openIdx === null && (
           <motion.nav aria-label={t.projects.jump} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
-            className="fixed inset-x-0 bottom-4 z-30 mx-auto flex w-max max-w-[calc(100vw-24px)] items-center gap-1 rounded-[6px] bg-ink p-1.5 text-bg shadow-xl">
+            className="fixed inset-x-0 bottom-4 z-30 mx-auto flex w-max max-w-[calc(100vw-24px)] items-center gap-1 rounded-[6px] bg-ink p-1.5 text-bg shadow-xl ring-1 ring-white/20 dark:ring-bg/40">
             <a href="#projects" className="flex min-h-[44px] items-center px-3 text-sm font-medium">{t.projects.title}</a>
             <span className="h-5 w-px bg-bg/20" />
             {projects.map((p, i) => (
