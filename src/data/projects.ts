@@ -8,7 +8,7 @@ import type { Localized } from '../i18n/LanguageContext';
  * build — how it was built, also shown on every card and used as a filter:
  *   'self'  = I wrote it myself
  *   'ai-led' = I defined the problem and the solution, directed AI agents that wrote the code, and reviewed the result
- * challenges / howItWorks / role / results are optional: sections without content are hidden.
+ * challenges / howItWorks / role / results / nextStep are optional: sections without content are hidden.
  * github / live — leave '' to hide the link.
  * Do not add metrics, clients or results that you cannot back up.
  */
@@ -40,6 +40,11 @@ export interface Project {
   role?: Localized;
   /** 6. What changed. Only results you can back up. */
   results?: Localized[];
+  /** 7. Optional: how it would scale with more resources. Designed, not built; the page says so. */
+  nextStep?: {
+    intro: Localized;
+    options: { title: Localized; flow: Localized[]; text: Localized }[];
+  };
   tech: string[];
   github: string;
   live: string;
@@ -147,6 +152,41 @@ export const projects: Project[] = [
       { en: 'From copying and pasting between sources to two steps: refresh the pivot tables and run the macro.', es: 'De copiar y pegar entre fuentes a dos pasos: actualizar las tablas dinámicas y correr la macro.' },
       { en: 'Each management area receives its own PDF, with the information better organised.', es: 'Cada gerencia recibe su propio PDF, con la información más ordenada.' },
     ],
+    nextStep: {
+      intro: {
+        en: 'The current version works with the tools that were available. With access to notebooks and the cloud, the flow could run 100% on its own, from the data to each manager’s inbox. I designed two ways to do it.',
+        es: 'La versión actual funciona con las herramientas que había disponibles. Con acceso a notebooks y a la nube, el flujo podría ser 100 % automático, desde el dato hasta el correo de cada gerente. Diseñé dos formas de hacerlo.',
+      },
+      options: [
+        {
+          title: { en: 'Option A · Everything in the notebook', es: 'Opción A · Todo en el notebook' },
+          flow: [
+            { en: 'Spark (notebook)', es: 'Spark (notebook)' },
+            { en: 'Final KPI table', es: 'Tabla final de KPIs' },
+            { en: 'PDF with Python', es: 'PDF con Python' },
+            { en: 'Gmail to each manager', es: 'Gmail a cada gerente' },
+          ],
+          text: {
+            en: 'Spark replaces the SQL queries, the final KPI table feeds a Python script that builds each PDF, and a Python library sends it by Gmail to each manager. Simple, but generating the PDFs inside the notebook can take a while when there are many references.',
+            es: 'Spark reemplaza las consultas SQL, la tabla final de KPIs alimenta un código en Python que arma cada PDF, y una librería de Python lo envía por Gmail a cada gerente. Es simple, pero generar los PDF dentro del notebook puede tardar cuando hay muchas referencias.',
+          },
+        },
+        {
+          title: { en: 'Option B · Lighter on resources', es: 'Opción B · Ahorrando recursos' },
+          flow: [
+            { en: 'Spark (notebook)', es: 'Spark (notebook)' },
+            { en: 'Azure Blob Storage', es: 'Azure Blob Storage' },
+            { en: 'Azure Functions / Logic Apps', es: 'Azure Functions / Logic Apps' },
+            { en: 'PDF + delivery', es: 'PDF + envío' },
+            { en: 'Gmail or WhatsApp', es: 'Gmail o WhatsApp' },
+          ],
+          text: {
+            en: 'The notebook only processes the data and drops the result in Azure Blob Storage. That triggers an Azure Function or a Logic App (similar to Power Automate), which generates the PDF and sends it, so the notebook is free sooner. Delivery can be by Gmail, the simplest, or by WhatsApp: that needs an app in Meta linked to a phone number that acts as the sender, and each report goes to one person, not to a group.',
+            es: 'El notebook solo procesa los datos y deja el resultado en Azure Blob Storage. Eso activa una Azure Function o una Logic App (similar a Power Automate), que genera el PDF y lo envía, así el notebook se libera antes. El envío puede ser por Gmail, que es lo más sencillo, o por WhatsApp: para eso se crea una aplicación en Meta vinculada a un número que funciona como emisor, y cada reporte va a una sola persona, no a un grupo.',
+          },
+        },
+      ],
+    },
     tech: ['SQL', 'ODBC', 'Excel', 'DAX', 'VBA'],
     github: '', live: '',
   },

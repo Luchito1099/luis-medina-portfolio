@@ -16,7 +16,7 @@ const es = {
   projects: {
     title: 'Proyectos', all: 'Todos', empty: 'No hay proyectos en esta disciplina todavía.',
     open: 'Abrir caso', back: 'Proyectos', prev: 'Anterior', next: 'Siguiente', of: 'de',
-    overview: 'Resumen', problem: 'El problema', challenges: 'Las dificultades', solution: 'Mi solución', howItWorks: 'Cómo funciona', role: 'Mi rol', results: 'Resultado', technologies: 'Tecnologías',
+    overview: 'Resumen', problem: 'El problema', challenges: 'Las dificultades', solution: 'Mi solución', howItWorks: 'Cómo funciona', role: 'Mi rol', results: 'Resultado', nextStep: 'Siguiente versión', nextStepTag: 'Propuesta · diseñada, no implementada', technologies: 'Tecnologías',
     buildFilter: 'Cómo se construyó', build: { self: 'Desarrollado por mí', 'ai-led': 'Dirigido por mí · construido con IA' },
     buildShort: { self: 'Hecho por mí', 'ai-led': 'Dirigido con IA' },
     buildNote: 'Yo definí el problema, diseñé la solución y tomé las decisiones; agentes de IA escribieron el código bajo mi dirección y yo validé cada entrega.',
@@ -67,7 +67,7 @@ const en: Dictionary = {
   projects: {
     title: 'Projects', all: 'All', empty: 'No projects in this discipline yet.',
     open: 'Open case', back: 'Projects', prev: 'Previous', next: 'Next', of: 'of',
-    overview: 'Overview', problem: 'The problem', challenges: 'The challenges', solution: 'My solution', howItWorks: 'How it works', role: 'My role', results: 'Result', technologies: 'Technologies',
+    overview: 'Overview', problem: 'The problem', challenges: 'The challenges', solution: 'My solution', howItWorks: 'How it works', role: 'My role', results: 'Result', nextStep: 'Next version', nextStepTag: 'Proposal · designed, not built', technologies: 'Technologies',
     buildFilter: 'How it was built', build: { self: 'Built by me', 'ai-led': 'Led by me · built with AI' },
     buildShort: { self: 'Built by me', 'ai-led': 'AI-led' },
     buildNote: 'I defined the problem, designed the solution and made the decisions; AI agents wrote the code under my direction and I validated every delivery.',

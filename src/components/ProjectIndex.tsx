@@ -95,6 +95,26 @@ function CaseStudy({ index, onClose, onGo }: { index: number; onClose: () => voi
         {p.build === 'ai-led' && <p className="text-base text-muted">{t.projects.buildNote}</p>}
       </div>) } : null,
     p.results?.length ? { title: t.projects.results, body: <Bullets items={p.results} /> } : null,
+    p.nextStep ? { title: t.projects.nextStep, body: (
+      <div className="space-y-6">
+        <span className="label inline-flex items-center gap-2 border border-dashed border-muted px-2 py-1">{t.projects.nextStepTag}</span>
+        <p>{l(p.nextStep.intro)}</p>
+        {p.nextStep.options.map((o, i) => (
+          <div key={i} className="border border-line bg-soft p-5 sm:p-6">
+            <h4 className="font-medium">{l(o.title)}</h4>
+            <ol className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center" aria-label={l(o.title)}>
+              {o.flow.map((f, j) => (
+                <li key={j} className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
+                  {j > 0 && <ArrowRight size={14} className="hidden shrink-0 text-accent sm:block" aria-hidden="true" />}
+                  {j > 0 && <span className="pl-3 font-mono text-xs text-accent sm:hidden" aria-hidden="true">↓</span>}
+                  <span className="rounded-[4px] border border-line bg-bg px-2.5 py-1.5 font-mono text-xs">{l(f)}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-base leading-relaxed text-muted">{l(o.text)}</p>
+          </div>
+        ))}
+      </div>) } : null,
   ].filter((x): x is { title: string; body: JSX.Element } => x !== null);
   return (
     <motion.div role="dialog" aria-modal="true" aria-labelledby="case-title" ref={scroller}
