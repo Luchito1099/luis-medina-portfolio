@@ -5,10 +5,15 @@ import type { Localized } from '../i18n/LanguageContext';
  *
  * status — be accurate, it is shown on every card:
  *   'implemented' = built and used · 'prototype' = working proof of concept · 'concept' = design only
+ * build — how it was built, also shown on every card and used as a filter:
+ *   'self'  = I wrote it myself
+ *   'ai-led' = I defined the problem and the solution, directed AI agents that wrote the code, and reviewed the result
+ * challenges / howItWorks / role / results are optional: sections without content are hidden.
  * github / live — leave '' to hide the link.
  * Do not add metrics, clients or results that you cannot back up.
  */
 export type ProjectStatus = 'implemented' | 'prototype' | 'concept';
+export type BuildMode = 'self' | 'ai-led';
 export type Discipline = 'automation' | 'data' | 'software' | 'ai';
 export type MockupKind = 'dashboard' | 'report' | 'copilot' | 'platform' | 'flow';
 
@@ -17,12 +22,24 @@ export interface Project {
   name: Localized;
   category: Localized;
   status: ProjectStatus;
+  build: BuildMode;
   /** Used by the filters on the project index. */
   disciplines: Discipline[];
   mockup: MockupKind;
+  /** One or two sentences, shown in the index preview and at the top of the case. */
   description: Localized;
+  /** 1. What hurt, and for whom. */
   problem: Localized;
+  /** 2. What made it hard. */
+  challenges?: Localized[];
+  /** 3. The idea, and why this route. */
   solution: Localized;
+  /** 4. The flow, step by step, in plain words. */
+  howItWorks?: Localized[];
+  /** 5. What I did (and what AI did, for 'ai-led'). */
+  role?: Localized;
+  /** 6. What changed. Only results you can back up. */
+  results?: Localized[];
   tech: string[];
   github: string;
   live: string;
@@ -30,25 +47,56 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'commercial-intelligence',
-    name: { en: 'Commercial Intelligence System', es: 'Sistema de Inteligencia Comercial' },
+    id: 'distribution-forecast',
+    name: { en: 'Distribution KPI Tracking & Forecast', es: 'Seguimiento y Proyección de Distribución' },
     category: { en: 'Data & Business Intelligence', es: 'Datos e Inteligencia de Negocios' },
     status: 'implemented',
+    build: 'self',
     disciplines: ['data'],
     mockup: 'dashboard',
     description: {
-      en: 'A commercial intelligence solution designed to consolidate business indicators, monitor KPIs, analyze performance and support decision-making across organizational levels.',
-      es: 'Una solución de inteligencia comercial diseñada para consolidar indicadores, monitorear KPIs, analizar el desempeño y apoyar la toma de decisiones en distintos niveles de la organización.',
+      en: 'Daily tracking of the distribution KPI with a month-end forecast accurate to ±1%, a SKU-level comparison against last month and last year, and the list of customers with an opportunity to buy.',
+      es: 'Seguimiento diario de la KPI de distribución con una proyección a fin de mes con margen de error de ±1 %, un comparativo por SKU contra el mes anterior y el año anterior, y la lista de clientes con oportunidad de compra.',
     },
     problem: {
-      en: 'Commercial indicators live in separate sources and are calculated differently by each team, so every level of the organization reads a different version of performance.',
-      es: 'Los indicadores comerciales viven en fuentes separadas y cada equipo los calcula distinto, por lo que cada nivel de la organización lee una versión diferente del desempeño.',
+      en: 'The sales team had trouble with the distribution KPI: during the month nobody knew where it would close, so gaps were discovered when it was too late to act on them.',
+      es: 'El equipo comercial tenía problemas con la KPI de distribución: durante el mes nadie sabía dónde iba a cerrar, y las brechas se descubrían cuando ya era tarde para corregirlas.',
     },
+    challenges: [
+      {
+        en: 'Sales are not spread evenly across the month: some weeks and some days sell much more than others, so a straight-line projection from the days elapsed is misleading.',
+        es: 'La venta no se reparte de forma pareja en el mes: algunas semanas y algunos días venden mucho más que otros, así que proyectar en línea recta según los días transcurridos engaña.',
+      },
+      {
+        en: 'The forecast had to be reliable enough for sellers, supervisors and management to act on it, not just a reference number.',
+        es: 'La proyección tenía que ser lo bastante confiable como para que vendedores, supervisores y gerencia actuaran sobre ella, no solo un número de referencia.',
+      },
+      {
+        en: 'Knowing the gap was not enough: the team also needed to know which SKUs were falling behind and which customers could close it.',
+        es: 'Conocer la brecha no bastaba: el equipo también necesitaba saber qué SKUs se estaban quedando atrás y qué clientes podían cerrarla.',
+      },
+    ],
     solution: {
-      en: 'A single data model built in Databricks with SQL and Python transformations, with KPI definitions kept in one place and Power BI views tailored to each organizational level.',
-      es: 'Un único modelo de datos construido en Databricks con transformaciones en SQL y Python, con las definiciones de KPI en un solo lugar y vistas de Power BI adaptadas a cada nivel de la organización.',
+      en: 'A forecast based on how the month actually behaves. From the history I calculated a weight for each week of the month and, from it, a weight for each working day. Projecting with those weights instead of a straight line brought month-end accuracy to ±1%. Next to it, a SKU-level comparison against last month (LM) and last year (LY), and the list of customers who could buy (unlisted), so every gap comes with where to recover it.',
+      es: 'Una proyección basada en cómo se comporta realmente el mes. Con el histórico calculé un peso para cada semana del mes y, a partir de él, un peso para cada día laborable. Proyectar con esos pesos en lugar de en línea recta llevó la precisión a ±1 % a fin de mes. Al lado, un comparativo por SKU contra el mes anterior (LM) y el año anterior (LY), y la lista de clientes que podían comprar (unlisted), para que cada brecha viniera con dónde recuperarla.',
     },
-    tech: ['Python', 'SQL', 'Databricks', 'Power BI'],
+    howItWorks: [
+      { en: 'History: analyse how distribution moves week by week within past months.', es: 'Histórico: analizar cómo se mueve la distribución semana a semana dentro de los meses anteriores.' },
+      { en: 'Weights: turn that pattern into a weight per week, and then a weight per working day.', es: 'Pesos: convertir ese patrón en un peso por semana y luego en un peso por cada día laborable.' },
+      { en: 'Forecast: each day, divide the result so far by the accumulated weight of the days worked to project the month-end close.', es: 'Proyección: cada día, dividir el avance real entre el peso acumulado de los días trabajados para proyectar el cierre de mes.' },
+      { en: 'Comparison: put each SKU next to last month (LM) and last year (LY) to see which ones are falling behind.', es: 'Comparativo: poner cada SKU frente al mes anterior (LM) y al año anterior (LY) para ver cuáles se quedan atrás.' },
+      { en: 'Opportunities: list the customers who have not bought each SKU yet (unlisted), so the team knows where to go.', es: 'Oportunidades: listar los clientes que aún no compran cada SKU (unlisted), para que el equipo sepa a dónde ir.' },
+      { en: 'Follow-up: flag the sellers, supervisors and managers projecting below 100% while there is still time to act.', es: 'Seguimiento: identificar a los vendedores, supervisores y gerencia que proyectan menos del 100 % cuando todavía hay tiempo para actuar.' },
+    ],
+    role: {
+      en: 'I designed the forecast method, calculated the weights from the history and built the tracking and comparison myself.',
+      es: 'Diseñé el método de proyección, calculé los pesos a partir del histórico y construí yo mismo el seguimiento y el comparativo.',
+    },
+    results: [
+      { en: 'Month-end forecast with a margin of error of ±1%.', es: 'Proyección de fin de mes con un margen de error de ±1 %.' },
+      { en: 'Sellers, supervisors and management projecting below 100% are identified during the month, not after the close.', es: 'Los vendedores, supervisores y gerencia que proyectan menos del 100 % se identifican durante el mes, no después del cierre.' },
+    ],
+    tech: ['SQL', 'Python', 'Databricks', 'Power BI'],
     github: '', live: '',
   },
   {
@@ -56,6 +104,7 @@ export const projects: Project[] = [
     name: { en: 'Automated Reporting Engine', es: 'Motor de Reportes Automatizados' },
     category: { en: 'Business Automation', es: 'Automatización de Negocios' },
     status: 'implemented',
+    build: 'self',
     disciplines: ['automation', 'data'],
     mockup: 'report',
     description: {
@@ -78,6 +127,7 @@ export const projects: Project[] = [
     name: { en: 'AI Business Copilot', es: 'Copiloto de Negocio con IA' },
     category: { en: 'Artificial Intelligence', es: 'Inteligencia Artificial' },
     status: 'prototype',
+    build: 'self',
     disciplines: ['ai'],
     mockup: 'copilot',
     description: {
@@ -100,6 +150,7 @@ export const projects: Project[] = [
     name: { en: 'Business Management Platform', es: 'Plataforma de Gestión de Negocios' },
     category: { en: 'Software Development', es: 'Desarrollo de Software' },
     status: 'concept',
+    build: 'self',
     disciplines: ['software'],
     mockup: 'platform',
     description: {
@@ -122,6 +173,7 @@ export const projects: Project[] = [
     name: { en: 'E-commerce Automation', es: 'Automatización de E-commerce' },
     category: { en: 'Automation & Software', es: 'Automatización y Software' },
     status: 'implemented',
+    build: 'self',
     disciplines: ['automation', 'software'],
     mockup: 'flow',
     description: {

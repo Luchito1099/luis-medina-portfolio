@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Sparkles, X } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLang } from '../i18n/LanguageContext';
-import { projects, type Discipline, type Project, type ProjectStatus } from '../data/projects';
+import { projects, type BuildMode, type Discipline, type Project, type ProjectStatus } from '../data/projects';
 import { services } from '../data/services';
 import { ProjectMockup } from './ProjectMockup';
 
@@ -12,6 +13,17 @@ function Status({ status }: { status: ProjectStatus }) {
   const { t } = useLang();
   const dot = { implemented: 'bg-ink', prototype: 'bg-accent', concept: 'border border-muted bg-bg' }[status];
   return <span className="label inline-flex items-center gap-2 text-ink"><span className={`h-2 w-2 rounded-full ${dot}`} />{t.projects.status[status]}</span>;
+}
+
+/** How the project was built: by me, or led by me and built with AI agents. */
+function Build({ build, long = false }: { build: BuildMode; long?: boolean }) {
+  const { t } = useLang();
+  const Icon = build === 'ai-led' ? Sparkles : Code2;
+  return (
+    <span className={`label inline-flex items-center gap-1.5 ${build === 'ai-led' ? 'text-accent' : 'text-ink'}`}>
+      <Icon size={13} aria-hidden="true" />{long ? t.projects.build[build] : t.projects.buildShort[build]}
+    </span>
+  );
 }
 
 function Links({ p }: { p: Project }) {
@@ -52,12 +64,38 @@ function CaseStudy({ index, onClose, onGo }: { index: number; onClose: () => voi
     return () => window.removeEventListener('keydown', onKey);
   }, [index, next, prev, onClose, onGo]);
 
-  const Block = ({ n, title, text }: { n: string; title: string; text: string }) => (
+  const Block = ({ n, title, children }: { n: string; title: string; children: ReactNode }) => (
     <div className="grid gap-3 border-t border-line py-7 sm:grid-cols-[180px_1fr]">
       <h3 className="label"><span className="mr-3 text-accent">{n}</span>{title}</h3>
-      <p className="max-w-2xl text-lg leading-relaxed">{text}</p>
+      <div className="max-w-2xl text-lg leading-relaxed">{children}</div>
     </div>
   );
+  const Bullets = ({ items }: { items: { es: string; en: string }[] }) => (
+    <ul className="space-y-3">
+      {items.map((x, i) => <li key={i} className="grid grid-cols-[14px_1fr] gap-3"><span className="mt-[0.8em] h-px w-3.5 bg-accent" aria-hidden="true" />{l(x)}</li>)}
+    </ul>
+  );
+  // Sections are lettered in order, skipping any the project leaves empty.
+  const sections = [
+    { title: t.projects.problem, body: <p>{l(p.problem)}</p> },
+    p.challenges?.length ? { title: t.projects.challenges, body: <Bullets items={p.challenges} /> } : null,
+    { title: t.projects.solution, body: <p>{l(p.solution)}</p> },
+    p.howItWorks?.length ? { title: t.projects.howItWorks, body: (
+      <ol className="space-y-4">
+        {p.howItWorks.map((x, i) => (
+          <li key={i} className="grid grid-cols-[2rem_1fr] gap-3">
+            <span className="pt-1 font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>{l(x)}
+          </li>
+        ))}
+      </ol>) } : null,
+    p.role || p.build === 'ai-led' ? { title: t.projects.role, body: (
+      <div className="space-y-4">
+        <Build build={p.build} long />
+        {p.role && <p>{l(p.role)}</p>}
+        {p.build === 'ai-led' && <p className="text-base text-muted">{t.projects.buildNote}</p>}
+      </div>) } : null,
+    p.results?.length ? { title: t.projects.results, body: <Bullets items={p.results} /> } : null,
+  ].filter((x): x is { title: string; body: JSX.Element } => x !== null);
   return (
     <motion.div role="dialog" aria-modal="true" aria-labelledby="case-title" ref={scroller}
       className="fixed inset-0 z-50 overflow-y-auto bg-bg"
@@ -79,8 +117,10 @@ function CaseStudy({ index, onClose, onGo }: { index: number; onClose: () => voi
           <span className="label text-accent">LM—{num(index)}</span>
           <span className="label">{l(p.category)}</span>
           <Status status={p.status} />
+          <Build build={p.build} long />
         </div>
         <h2 id="case-title" className="mt-5 max-w-4xl text-4xl font-medium tracking-tight sm:text-6xl sm:leading-[1.02]" style={{ textWrap: 'balance' }}>{l(p.name)}</h2>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{l(p.description)}</p>
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_0.75fr]">
           <figure>
             <div className="border border-line bg-soft p-4 sm:p-10"><ProjectMockup kind={p.mockup} /></div>
@@ -97,9 +137,7 @@ function CaseStudy({ index, onClose, onGo }: { index: number; onClose: () => voi
           </aside>
         </div>
         <div className="mt-12 border-b border-line">
-          <Block n="A" title={t.projects.overview} text={l(p.description)} />
-          <Block n="B" title={t.projects.problem} text={l(p.problem)} />
-          <Block n="C" title={t.projects.solution} text={l(p.solution)} />
+          {sections.map((x, i) => <Block key={x.title} n={String.fromCharCode(65 + i)} title={x.title}>{x.body}</Block>)}
         </div>
         <button onClick={() => onGo(next)} className="group mt-12 flex w-full items-center justify-between gap-6 border border-ink p-6 text-left transition-colors hover:bg-ink hover:text-bg sm:p-9">
           <span>
@@ -119,6 +157,7 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
   const [hover, setHover] = useState(0);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const [docked, setDocked] = useState(false);
+  const [build, setBuild] = useState<BuildMode | 'all'>('all');
   const sectionRef = useRef<HTMLElement>(null);
 
   // Deep link: #<project-id> opens that case study.
@@ -142,7 +181,7 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
   const go = (i: number) => { setOpenIdx(i); try { window.location.hash = projects[i].id; } catch { /* ignore */ } };
   const close = () => { setOpenIdx(null); try { history.replaceState(null, '', '#projects'); } catch { /* ignore */ } };
 
-  const visible = projects.map((p, i) => ({ p, i })).filter(({ p }) => filter === 'all' || p.disciplines.includes(filter));
+  const visible = projects.map((p, i) => ({ p, i })).filter(({ p }) => (filter === 'all' || p.disciplines.includes(filter)) && (build === 'all' || p.build === build));
   const shown = visible.find((v) => v.i === hover) ?? visible[0];
   const filters: { id: Discipline | 'all'; text: string; count: number }[] = [
     { id: 'all', text: t.projects.all, count: projects.length },
@@ -167,6 +206,23 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
             <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-bg to-transparent sm:hidden" aria-hidden="true" />
             </div>
           </div>
+          {/* Only offered once there are projects of both kinds. */}
+          {projects.some((p) => p.build === 'ai-led') && projects.some((p) => p.build === 'self') && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pb-5" role="group" aria-label={t.projects.buildFilter}>
+            <span className="label">{t.projects.buildFilter}</span>
+            <div className="flex rounded-[4px] border border-line p-0.5">
+              {(['all', 'self', 'ai-led'] as const).map((b) => {
+                const count = b === 'all' ? projects.length : projects.filter((p) => p.build === b).length;
+                return (
+                  <button key={b} onClick={() => setBuild(b)} aria-pressed={build === b}
+                    className={`min-h-[36px] rounded-[3px] px-3 text-sm font-medium transition-colors ${build === b ? 'bg-soft text-ink' : 'text-muted hover:text-ink'}`}>
+                    {b === 'all' ? t.projects.all : t.projects.buildShort[b]} <span className="font-mono text-xs opacity-70">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          )}
           <div className="grid border-t border-line lg:grid-cols-[1.15fr_0.85fr]">
             <ol>
               {visible.map(({ p, i }) => {
@@ -179,7 +235,7 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
                       <span>
                         <span className="block text-2xl font-medium tracking-tight text-ink transition-colors sm:text-[2.1rem] sm:leading-tight lg:text-[1.85rem] xl:text-[2.1rem]" style={{ textWrap: 'balance' }}>{l(p.name).replace(/-/g, '\u2011')}</span>
                         <span className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
-                          <span className="label">{l(p.category)}</span><Status status={p.status} />
+                          <span className="label">{l(p.category)}</span><Status status={p.status} /><Build build={p.build} />
                         </span>
                       </span>
                       <ArrowUpRight size={24} className={`transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${on ? 'text-accent' : 'text-muted'}`} />
