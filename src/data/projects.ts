@@ -100,26 +100,54 @@ export const projects: Project[] = [
     github: '', live: '',
   },
   {
-    id: 'reporting-engine',
-    name: { en: 'Automated Reporting Engine', es: 'Motor de Reportes Automatizados' },
+    id: 'kpi-reporting-automation',
+    name: { en: 'Automated KPI Reports by Management Area', es: 'Reportes de KPIs Automatizados por Gerencia' },
     category: { en: 'Business Automation', es: 'Automatización de Negocios' },
     status: 'implemented',
     build: 'self',
     disciplines: ['automation', 'data'],
     mockup: 'report',
     description: {
-      en: 'An automated reporting solution that processes business information, validates data, generates reports and distributes relevant insights through scheduled workflows.',
-      es: 'Una solución de reportes automatizados que procesa información del negocio, valida los datos, genera reportes y distribuye los hallazgos relevantes mediante flujos programados.',
+      en: 'Many KPI reports that used to be assembled by copying and pasting from different sources now come from a single data model: refresh the pivot tables, run a macro, and one PDF is generated for each management area.',
+      es: 'Muchos reportes de KPIs que se armaban copiando y pegando desde distintas fuentes ahora salen de un solo modelo de datos: se actualizan las tablas dinámicas, se corre una macro y se genera un PDF por cada gerencia.',
     },
     problem: {
-      en: 'Recurring reports are assembled by hand: someone runs queries, checks the numbers, formats the output and sends it. The work is repetitive and easy to get wrong.',
-      es: 'Los reportes recurrentes se arman a mano: alguien ejecuta consultas, revisa las cifras, da formato y envía. Es un trabajo repetitivo y propenso a errores.',
+      en: 'I had to send reports on many KPIs. Each one meant copying and pasting information from different sources by hand: slow, repetitive work, easy to get wrong, and the result was not always well organised for the people reading it.',
+      es: 'Tenía que enviar reportes de muchas KPIs. Cada uno implicaba copiar y pegar información de distintas fuentes a mano: un trabajo lento, repetitivo y propenso a errores, y el resultado no siempre llegaba ordenado para quien lo leía.',
     },
+    challenges: [
+      {
+        en: 'The KPIs came from different sources, each with its own format.',
+        es: 'Las KPIs venían de fuentes distintas, cada una con su propio formato.',
+      },
+      {
+        en: 'I had to work with the tools already at hand, without new platforms or licenses.',
+        es: 'Había que resolverlo con las herramientas que tenía a la mano, sin plataformas ni licencias nuevas.',
+      },
+      {
+        en: 'Each management area needed its own report, not one large file for everyone.',
+        es: 'Cada gerencia necesitaba su propio reporte, no un archivo grande para todos.',
+      },
+    ],
     solution: {
-      en: 'Scheduled workflows run the queries, apply validation rules before anything is sent, render the report and deliver it to each audience through APIs.',
-      es: 'Flujos programados ejecutan las consultas, aplican reglas de validación antes de cualquier envío, generan el reporte y lo entregan a cada audiencia mediante APIs.',
+      en: 'Get each KPI cleanly at the source with its own query over ODBC, unify them all in one data model with DAX, and let the report build itself from pivot tables: a macro turns them into one PDF per management area.',
+      es: 'Obtener cada KPI de forma limpia desde su origen con su propia consulta por ODBC, unificarlas todas en un modelo de datos con DAX, y que el reporte se arme solo a partir de tablas dinámicas: una macro las convierte en un PDF por cada gerencia.',
     },
-    tech: ['Python', 'SQL', 'APIs', 'Automation'],
+    howItWorks: [
+      { en: 'Extraction: each KPI has its own query, connected through ODBC, so the data arrives clean and always the same way.', es: 'Extracción: cada KPI tiene su propia consulta, conectada por ODBC, para que el dato llegue limpio y siempre de la misma forma.' },
+      { en: 'Model: a data model unifies all the KPIs, with the measures written in DAX.', es: 'Modelo: un modelo de datos unifica todas las KPIs, con las medidas escritas en DAX.' },
+      { en: 'Views: pivot tables read from the model; refreshing them updates every KPI at once.', es: 'Vistas: las tablas dinámicas leen del modelo; al actualizarlas se refrescan todas las KPIs a la vez.' },
+      { en: 'Report: a macro takes the pivot tables and generates one PDF for each management area.', es: 'Reporte: una macro toma las tablas dinámicas y genera un PDF por cada gerencia.' },
+    ],
+    role: {
+      en: 'I designed the whole flow and built the queries, the ODBC connections and the DAX data model myself. I generated the macro that produces the PDFs with AI, telling it what the report had to look like and checking the result.',
+      es: 'Diseñé todo el flujo y construí yo mismo las consultas, las conexiones ODBC y el modelo de datos con DAX. La macro que genera los PDF la hice con IA: le indiqué cómo debía quedar el reporte y validé el resultado.',
+    },
+    results: [
+      { en: 'From copying and pasting between sources to two steps: refresh the pivot tables and run the macro.', es: 'De copiar y pegar entre fuentes a dos pasos: actualizar las tablas dinámicas y correr la macro.' },
+      { en: 'Each management area receives its own PDF, with the information better organised.', es: 'Cada gerencia recibe su propio PDF, con la información más ordenada.' },
+    ],
+    tech: ['SQL', 'ODBC', 'Excel', 'DAX', 'VBA'],
     github: '', live: '',
   },
   {
