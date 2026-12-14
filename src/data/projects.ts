@@ -241,6 +241,58 @@ export const projects: Project[] = [
     github: '', live: '',
   },
   {
+    id: 'bulk-receipts',
+    name: L('Emisión Masiva de Boletas Electrónicas', 'Bulk Electronic Receipt Issuing'),
+    category: L('Automatización y RPA', 'Automation & RPA'),
+    status: 'implemented',
+    build: 'ai-led',
+    disciplines: ['automation', 'software'],
+    description: L(
+      'Un robot que emite boletas en el portal de SUNAT a partir de un Excel. Lo construí grabando mis propios pasos: hice dos boletas a mano y el script guardó cada clic y cada elemento.',
+      'A robot that issues receipts on the tax authority (SUNAT) portal from a spreadsheet. I built it by recording my own steps: I issued two receipts by hand and the script saved every click and every element.',
+    ),
+    before: {
+      big: L('Una a una', 'One by one'),
+      text: L('Cada boleta se llenaba a mano en el portal. A más ventas, más boletas.', 'Each receipt was filled in by hand on the portal. More sales meant more receipts.'),
+    },
+    after: {
+      big: L('103 boletas', '103 receipts'),
+      text: L('en una sola corrida, solo cargando un Excel.', 'in a single run, just by loading a spreadsheet.'),
+    },
+    problem: L(
+      'Cada boleta se emitía a mano en el portal de SUNAT. Con más ventas, el tiempo para hacer boletas crecía al mismo ritmo.',
+      'Each receipt was issued by hand on the SUNAT portal. As sales grew, the time spent on receipts grew at the same pace.',
+    ),
+    challenges: [
+      L('El portal no tiene una opción para emitir boletas en lote.', 'The portal has no option to issue receipts in bulk.'),
+      L('Un robot que busca los botones por su posición se rompe con cualquier cambio de la página.', 'A robot that finds buttons by their position breaks with any change to the page.'),
+      L('Si una boleta falla, hay que saber cuál y por qué, sin repetir las que ya salieron.', 'If a receipt fails, you need to know which one and why, without repeating the ones already issued.'),
+    ],
+    solution: L(
+      'Un script que graba mis pasos mientras emito boletas a mano: cada clic, cada campo y lo que hay debajo de cada elemento, como su id o su nombre. Con esa grabación el robot repite el proceso con los datos de cada fila del Excel.',
+      'A script that records my steps while I issue receipts by hand: every click, every field and what sits under each element, such as its id or name. With that recording, the robot repeats the process using the data in each spreadsheet row.',
+    ),
+    howItWorks: [
+      L('Grabación → emito 2 boletas a mano y el script guarda cada paso y los datos de cada elemento (id, nombre).', 'Recording → I issue 2 receipts by hand and the script saves each step and each element’s data (id, name).'),
+      L('Con esa grabación se arma el robot: encuentra cada elemento por sus datos, no por su posición, y por eso es más robusto.', 'That recording becomes the robot: it finds each element by its data, not its position, which makes it sturdier.'),
+      L('Plantilla de Excel → una fila por boleta.', 'Spreadsheet template → one row per receipt.'),
+      L('Se carga el Excel en la app de escritorio y se elige la velocidad, de «lento y seguro» a «rápido», ajustable en plena corrida.', 'Load the spreadsheet in the desktop app and pick the speed, from “slow and safe” to “fast”, adjustable mid-run.'),
+      L('El robot emite cada boleta y lleva la cuenta de emitidas, fallidas y monto acumulado.', 'The robot issues each receipt and tracks issued, failed and running total.'),
+      L('Guarda capturas y el detalle técnico de cada paso para revisar las que fallan. Se puede detener en cualquier momento.', 'It keeps screenshots and the technical detail of each step to review failures. It can be stopped at any time.'),
+    ],
+    role: L(
+      'Tuve la idea de grabar mis propios pasos para construir el robot, diseñé el proceso y la app, dirigí a la IA que escribió el código y lo probé con boletas reales.',
+      'I came up with recording my own steps to build the robot, designed the process and the app, directed the AI that wrote the code and tested it with real receipts.',
+    ),
+    results: [
+      L('103 boletas en una sola corrida, a partir de un Excel.', '103 receipts in a single run, from one spreadsheet.'),
+      L('Unos 59 segundos por boleta a velocidad máxima, sin nadie frente a la pantalla.', 'About 59 seconds per receipt at top speed, with nobody at the screen.'),
+      L('Cada falla queda con su captura y su detalle, lista para revisar.', 'Every failure is saved with its screenshot and detail, ready to review.'),
+    ],
+    tech: ['Python', 'RPA', 'Web scraping', 'Excel'],
+    github: '', live: '',
+  },
+  {
     id: 'distribution-forecast',
     name: L('Seguimiento y Proyección de Distribución', 'Distribution KPI Tracking & Forecast'),
     category: L('Datos e Inteligencia de Negocios', 'Data & Business Intelligence'),
