@@ -10,7 +10,7 @@ import { Logo } from './Header';
  * service (Formspree, Resend, your own API) inside onSubmit.
  */
 export function Contact() {
-  const { t } = useLang();
+  const { t, l } = useLang();
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [state, setState] = useState<'idle' | 'error' | 'ready'>('idle');
   const [copied, setCopied] = useState(false);
@@ -24,58 +24,55 @@ export function Contact() {
   const copy = async () => {
     try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard unavailable */ }
   };
-  const field = 'mt-2 w-full rounded-[4px] border border-white/25 bg-transparent px-4 py-3 text-base text-white placeholder:text-white/40 focus:border-white focus:outline-none';
+  const field = 'mt-2 w-full rounded-[12px] border border-on-navy/25 bg-transparent px-4 py-3 text-base text-on-navy placeholder:text-on-navy/40 focus:border-accent focus:outline-none';
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => { setForm({ ...form, [k]: e.target.value }); setState('idle'); };
   const links = [{ href: site.linkedin, label: 'LinkedIn' }, { href: site.github, label: 'GitHub' }].filter((x) => x.href);
 
   return (
-    <section id="contact" className="bg-[#17191D] text-white dark:border-t dark:border-line">
-      <div className="wrap grid gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-20">
+    <section id="contact" className="wrap pb-10">
+      <div className="grid gap-10 rounded-card bg-deep px-5 py-10 text-on-navy sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:px-16">
         <div>
-          <p className="label text-white/60"><span className="mr-3 text-[#8FB4FF]">06</span>{t.contact.label}</p>
-          <h2 className="mt-6 text-4xl font-medium tracking-tight sm:text-6xl sm:leading-[1.02]" style={{ textWrap: 'balance' }}>{t.contact.title}</h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-white/70">{t.contact.body}</p>
-          <ul className="mt-10 border-t border-white/15">
-            {site.email && (
-              <li className="border-b border-white/15"><a href={`mailto:${site.email}`} className="flex min-h-[56px] items-center justify-between gap-4 hover:text-[#8FB4FF]">
-                <span className="label text-white/60">{t.contact.emailLabel}</span><span className="min-w-0 break-all text-right font-medium">{site.email}</span></a></li>
-            )}
+          <p className="label text-on-navy-muted">07 · {t.contact.label}</p>
+          <h2 className="display mt-4 text-[clamp(36px,6.4vw,84px)] leading-[1.0]">{t.contact.titleA}<span className="text-accent">{t.contact.titleB}</span></h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-on-navy-muted">{t.contact.body}</p>
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            {site.email && <a href={`mailto:${site.email}`} className="btn-gold"><Mail size={16} />{site.email}</a>}
             {links.map((x) => (
-              <li key={x.label} className="border-b border-white/15"><a href={x.href} target="_blank" rel="noreferrer" className="flex min-h-[56px] items-center justify-between gap-4 hover:text-[#8FB4FF]">
-                <span className="font-medium">{x.label}</span><ArrowUpRight size={18} /></a></li>
+              <a key={x.label} href={x.href} target="_blank" rel="noreferrer" className="btn border border-on-navy/50 text-on-navy hover:bg-on-navy hover:text-[#0E1B3A]">{x.label}<ArrowUpRight size={16} /></a>
             ))}
-            {!site.email && links.length === 0 && <li className="py-4 text-sm text-white/60">{t.contact.pending}</li>}
-          </ul>
+            {!site.email && links.length === 0 && <p className="text-sm text-on-navy-muted">{t.contact.pending}</p>}
+          </div>
         </div>
-        <form onSubmit={onSubmit} noValidate>
+        <form onSubmit={onSubmit} noValidate className="self-start rounded-pane bg-on-navy/5 p-5 ring-1 ring-on-navy/15 sm:p-7">
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="text-sm font-medium">{t.contact.name}<input className={field} value={form.name} onChange={set('name')} autoComplete="name" required /></label>
             <label className="text-sm font-medium">{t.contact.email}<input className={field} type="email" value={form.email} onChange={set('email')} autoComplete="email" required /></label>
           </div>
           <label className="mt-5 block text-sm font-medium">{t.contact.message}
-            <textarea className={`${field} min-h-[160px] resize-y`} value={form.message} onChange={set('message')} placeholder={t.contact.placeholderMsg} required />
+            <textarea className={`${field} min-h-[150px] resize-y`} value={form.message} onChange={set('message')} placeholder={t.contact.placeholderMsg} required />
           </label>
-          <button type="submit" className="btn mt-6 w-full bg-white text-[#17191D] hover:bg-[#2869E8] hover:text-white sm:w-auto">{t.contact.submit}<ArrowUpRight size={16} /></button>
+          <button type="submit" className="btn-gold mt-6 w-full sm:w-auto">{t.contact.submit}<ArrowUpRight size={16} /></button>
           <div aria-live="polite">
             {state === 'error' && <p className="mt-4 text-sm font-medium text-[#FFB4AB]">{t.contact.required}</p>}
             {state === 'ready' && (
-              <div className="mt-5 border border-white/20 p-4">
+              <div className="mt-5 rounded-[14px] border border-on-navy/20 p-4">
                 <p className="text-sm font-medium">{t.contact.ready}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {mailto && <a href={mailto} className="btn border border-white/40 text-white hover:bg-white hover:text-[#17191D]"><Mail size={16} />{t.contact.open}</a>}
-                  <button type="button" onClick={copy} className="btn border border-white/40 text-white hover:bg-white hover:text-[#17191D]">{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? t.contact.copied : t.contact.copy}</button>
+                  {mailto && <a href={mailto} className="btn border border-on-navy/40 text-on-navy hover:bg-on-navy hover:text-[#0E1B3A]"><Mail size={16} />{t.contact.open}</a>}
+                  <button type="button" onClick={copy} className="btn border border-on-navy/40 text-on-navy hover:bg-on-navy hover:text-[#0E1B3A]">{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? t.contact.copied : t.contact.copy}</button>
                 </div>
-                {site.email && <p className="mt-3 text-sm text-white/70">{t.contact.emailLabel}: {site.email}</p>}
+                {site.email && <p className="mt-3 text-sm text-on-navy-muted">{t.contact.emailLabel}: {site.email}</p>}
               </div>
             )}
           </div>
         </form>
       </div>
-      <footer className="border-t border-white/15">
-        <div className="wrap flex flex-col gap-3 py-7 pb-24 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p><span className="text-white"><Logo /></span><span className="ml-4">{t.intro.tagline}</span></p>
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-2"><span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span><a href="#top" className="inline-flex min-h-[44px] items-center text-white hover:text-[#8FB4FF]">{t.footer.top} ↑</a></p>
-        </div>
+      <footer className="flex flex-col gap-3 pb-4 pt-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p><span className="text-ink"><Logo short /></span><span className="ml-2">{t.intro.tagline}</span></p>
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>© {new Date().getFullYear()} {site.name} · {l(site.location)}</span>
+          <a href="#top" className="inline-flex min-h-[44px] items-center font-medium text-ink hover:underline hover:underline-offset-4">{t.footer.top} ↑</a>
+        </p>
       </footer>
     </section>
   );
