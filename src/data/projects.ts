@@ -563,36 +563,6 @@ export const projects: Project[] = [
     tech: ['Microsoft Copilot', 'Databricks', 'SQL', 'AI Agents'],
     github: '', live: '',
   },
-  {
-    id: 'management-platform',
-    name: L('Plataforma de Gestión de Negocios', 'Business Management Platform'),
-    category: L('Desarrollo de Software', 'Software Development'),
-    status: 'concept',
-    build: 'self',
-    disciplines: ['software'],
-    description: L(
-      'Un concepto de plataforma web diseñado para centralizar las operaciones del negocio, gestionar la información y automatizar flujos administrativos repetitivos.',
-      'A web-based platform concept designed to centralize business operations, manage information and automate repetitive administrative workflows.',
-    ),
-    before: {
-      big: L('Digitar varias veces', 'Typing it twice'),
-      text: L('Hojas de cálculo, chats y herramientas desconectadas. Nadie ve el panorama completo.', 'Spreadsheets, chats and disconnected tools. Nobody sees the whole picture.'),
-    },
-    after: {
-      big: L('Un dueño por dato', 'One owner per record'),
-      text: L('Aplicación web modular donde cada dato tiene un único dueño.', 'A modular web app where each piece of data has a single owner.'),
-    },
-    problem: L(
-      'Las operaciones pequeñas funcionan con hojas de cálculo, chats y herramientas desconectadas: la misma información se digita varias veces y nadie ve el panorama completo.',
-      'Small operations run on spreadsheets, chat threads and disconnected tools, so the same information is typed several times and nobody sees the whole picture.',
-    ),
-    solution: L(
-      'Una aplicación web modular con núcleo en Django, servicios en FastAPI para integraciones y una base de datos SQL, donde cada dato tiene un único dueño.',
-      'A modular web application with a Django core, FastAPI services for integrations and a SQL database, where each piece of data has a single owner.',
-    ),
-    tech: ['Python', 'Django', 'FastAPI', 'SQL'],
-    github: '', live: '',
-  },
 ];
 
 /* ---------- Helpers: every number on the page comes from here. ---------- */
