@@ -80,6 +80,13 @@ export interface Project {
   live: string;
   /** Optional short video of the project working. '' hides it. */
   video?: string;
+  /** Optional public demo with its login. Only for demo accounts with made-up data. */
+  demo?: {
+    url: string;
+    users: { user: string; role: Localized }[];
+    password: string;
+    note: Localized;
+  };
 }
 
 const L = (es: string, en: string): Localized => ({ es, en });
@@ -239,6 +246,18 @@ export const projects: Project[] = [
     },
     tech: ['Python', 'Django', 'WhatsApp Cloud API', 'Meta Marketing API', 'LLMs', 'Playwright', 'Chrome Extension', 'Android', 'Electron', 'Leaflet'],
     github: '', live: '',
+    demo: {
+      url: 'https://dashboard.conluismz.com/login/',
+      users: [
+        { user: 'tiendademo', role: L('Administrador', 'Admin') },
+        { user: 'tiendademo.vendedora', role: L('Vendedora', 'Sales rep') },
+      ],
+      password: 'nvloe9tX4Ngb',
+      note: L(
+        'Tienda ficticia con datos inventados. Los chats avanzan solos y se reinicia cada día. WhatsApp e IA están desconectados.',
+        'A made-up store with invented data. Chats move on their own and it resets every day. WhatsApp and AI are disconnected.',
+      ),
+    },
   },
   {
     id: 'bulk-receipts',

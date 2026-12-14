@@ -5,6 +5,7 @@ import { useLang } from '../i18n/LanguageContext';
 import { countSolutions, isSystem, projects } from '../data/projects';
 import type { Localized } from '../i18n/LanguageContext';
 import { BeforeAfter, SolutionCard } from './Cards';
+import { DemoBox } from './Demo';
 import { BuildChip, DiscChips, StatusChip } from './ui';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -109,6 +110,7 @@ export function CaseStudy({ index, onClose, onGo }: { index: number; onClose: ()
         <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-muted sm:text-xl">{l(p.description)}</p>
 
         <div className="mt-8 rounded-card border border-line bg-paper p-2 sm:mt-10 sm:p-3"><BeforeAfter p={p} /></div>
+        {p.demo && <DemoBox demo={p.demo} />}
 
         <div className="mt-6 flex flex-col gap-4 sm:gap-6">
           <Block n={k()} title={t.case.problem}><p>{l(p.problem)}</p></Block>

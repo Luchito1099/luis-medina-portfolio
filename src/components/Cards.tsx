@@ -57,9 +57,15 @@ export function ProjectCard({ p, index, onOpen }: { p: Project; index: number; o
         </div>
       </header>
       <BeforeAfter p={p} onOpen={onOpen} inSystem={sys} />
-      {sys && (
-        <div className="flex flex-wrap gap-1.5 px-2 pb-2 sm:px-4">
-          {p.fronts!.map((f) => <span key={f.name.en} className="chip border-transparent bg-on-navy/10 text-on-navy">{l(f.name)} · {f.solutions.length}</span>)}
+      {(sys || p.demo) && (
+        <div className="flex flex-wrap items-center gap-1.5 px-2 pb-2 sm:px-4">
+          {sys && p.fronts!.map((f) => <span key={f.name.en} className="chip border-transparent bg-on-navy/10 text-on-navy">{l(f.name)} · {f.solutions.length}</span>)}
+          {p.demo && (
+            <button type="button" onClick={onOpen}
+              className={`ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline ${sys ? 'text-accent' : 'text-ink'}`}>
+              {t.case.demoCard}<ArrowRight size={16} />
+            </button>
+          )}
         </div>
       )}
     </article>
