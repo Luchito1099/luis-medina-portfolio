@@ -13,11 +13,11 @@
     <meta property="og:image" content="https://portfolio.conluismz.com/og-image.png" />
     <link rel="canonical" href="https://portfolio.conluismz.com/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#F5EFE3" />
     <script>
       try {
         var t = localStorage.getItem('lm.theme');
-        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) { document.documentElement.classList.add('dark'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0A1226'); }
       } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />

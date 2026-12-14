@@ -3,39 +3,67 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Palette: navy, cream and gold. Values are RGB channels.
+   * deep / deep2 are the dark blocks (hero, "after" panel, results); they stay dark in both themes.
+   * Gold (accent) is never text on a light background: only fill, detail, or text on navy.
+   */
   :root {
-    --c-bg: 255 255 255; --c-soft: 244 246 248; --c-ink: 23 25 29; --c-muted: 78 86 100;
-    --c-accent: 40 105 232; --c-line: 228 231 237; --c-rule: 23 25 29;
+    --c-bg: 245 239 227;        /* cream */
+    --c-paper: 255 252 246;     /* cards */
+    --c-soft: 236 228 211;      /* sand: "before" panel, chips */
+    --c-ink: 14 27 58;          /* navy text */
+    --c-navy2: 24 43 85;
+    --c-deep: 14 27 58;
+    --c-deep2: 24 43 85;
+    --c-muted: 85 96 122;
+    --c-ghost: 110 119 144;
+    --c-accent: 227 169 60;     /* gold */
+    --c-gold-soft: 246 226 179;
+    --c-line: 223 213 194;
+    --c-rule: 14 27 58;
+    --c-on-navy: 245 239 227;
+    --c-on-navy-muted: 185 194 216;
     color-scheme: light;
   }
   .dark {
-    --c-bg: 14 16 19; --c-soft: 23 26 31; --c-ink: 232 234 237; --c-muted: 160 168 182;
-    --c-accent: 110 156 245; --c-line: 40 44 51; --c-rule: 70 76 87;
+    --c-bg: 10 18 38;
+    --c-paper: 17 28 58;
+    --c-soft: 23 36 72;
+    --c-ink: 245 239 227;
+    --c-navy2: 30 50 98;
+    --c-deep: 22 38 80;
+    --c-deep2: 30 50 98;
+    --c-muted: 185 194 216;
+    --c-ghost: 140 150 176;
+    --c-accent: 227 169 60;
+    --c-gold-soft: 82 66 32;
+    --c-line: 38 53 95;
+    --c-rule: 70 86 130;
+    --c-on-navy: 245 239 227;
+    --c-on-navy-muted: 185 194 216;
     color-scheme: dark;
   }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-bg font-sans text-ink antialiased transition-colors duration-300; }
-  ::selection { background: rgb(var(--c-ink)); color: rgb(var(--c-bg)); }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  ::selection { background: rgb(var(--c-accent)); color: rgb(14 27 58); }
   :focus-visible { outline: 2px solid rgb(var(--c-accent)); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .wrap { @apply mx-auto w-full max-w-page px-4 sm:px-8; }
   /* Small technical label: mono, uppercase, tracked. */
   .label { @apply font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted; }
-  .h2 { @apply text-3xl font-medium tracking-tight sm:text-[2.75rem] sm:leading-[1.05]; text-wrap: balance; }
-  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] px-5 text-sm font-medium transition-colors; }
-  .btn-ink { @apply btn bg-ink text-bg hover:bg-accent; }
-  .btn-line { @apply btn border border-ink bg-bg text-ink hover:bg-ink hover:text-bg; }
-  .link { @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-accent; }
-}
-
-/* The SVG mockups are drawn in light colors; invert them for the dark theme. */
-.dark .mockup { filter: invert(0.92) hue-rotate(180deg); }
-
-@keyframes dash { to { stroke-dashoffset: -24; } }
-.flow { stroke-dasharray: 4 8; animation: dash 1.6s linear infinite; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto; }
+  .display { @apply font-display font-extrabold tracking-[-0.035em]; }
+  .h2 { @apply display text-[clamp(30px,5vw,58px)] leading-[1.02]; }
+  .card { @apply rounded-card border border-line bg-paper; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-[11px] leading-none text-ink; }
+  .chip-fill { @apply chip border-transparent bg-soft; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-colors; }
+  .btn-ink { @apply btn bg-ink text-bg hover:bg-navy2 dark:hover:bg-on-navy-muted; }
+  .btn-gold { @apply btn bg-accent text-[#0E1B3A] hover:bg-gold-soft dark:hover:bg-[#F0C676]; }
+  .btn-line { @apply btn border border-ink/40 text-ink hover:bg-ink hover:text-bg; }
+  .pill { @apply inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 text-[15px] font-semibold transition-colors; }
 }
