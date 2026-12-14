@@ -75,46 +75,7 @@ export function ProjectIndex({ filter, setFilter }: { filter: Discipline | 'all'
         )}
       </section>
 
-      <Levels />
-
       <AnimatePresence>{openIdx !== null && <CaseStudy index={openIdx} onClose={close} onGo={go} />}</AnimatePresence>
     </>
-  );
-}
-
-/** "How it is organised": the three levels. */
-function Levels() {
-  const { t } = useLang();
-  return (
-    <section className="wrap pb-16 sm:pb-24" aria-labelledby="levels-title">
-      <div className="rounded-card bg-deep px-5 py-10 text-on-navy sm:px-12 sm:py-14 lg:px-16">
-        <p className="label text-on-navy-muted">{t.levels.label}</p>
-        <h2 id="levels-title" className="h2 mt-3">{t.levels.title}</h2>
-        <div className="mt-8 grid gap-2.5 md:grid-cols-3">
-          {t.levels.items.map((x, i) => (
-            <div key={x.name} className="rounded-pane border border-on-navy/15 bg-on-navy/5 p-5 sm:p-6">
-              <p className="label text-accent">{t.levels.level} {i + 1}</p>
-              <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em]">{x.name}</h3>
-              <p className="mt-2 leading-relaxed text-on-navy-muted">{x.text}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {i === 0 && allDisciplines.map((d) => <span key={d} className="chip border-transparent bg-on-navy/10 text-on-navy">{t.disc[d]}</span>)}
-                {i === 1 && <span className="chip border-transparent bg-on-navy/10 text-on-navy">{t.levels.projectTag}</span>}
-                {i === 2 && <span className="chip border-transparent bg-on-navy/10 text-on-navy">{t.levels.solutionTag}</span>}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-2.5 grid gap-2.5 md:grid-cols-2">
-          <div className="rounded-pane bg-accent p-5 text-[#0E1B3A] sm:p-6">
-            <h3 className="font-display text-xl font-bold">{t.levels.whenTitle}</h3>
-            <p className="mt-1.5 leading-relaxed">{t.levels.whenText}</p>
-          </div>
-          <div className="rounded-pane bg-on-navy p-5 text-[#0E1B3A] sm:p-6">
-            <h3 className="font-display text-xl font-bold">{t.levels.filterTitle}</h3>
-            <p className="mt-1.5 leading-relaxed">{t.levels.filterText}</p>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }

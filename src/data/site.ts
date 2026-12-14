@@ -7,7 +7,7 @@ export const site = {
   brand: 'LM',
   email: '',            // e.g. 'hello@yourdomain.com'
   linkedin: '',         // e.g. 'https://www.linkedin.com/in/your-handle'
-  github: 'https://github.com/Luchito1099',
+  github: '',
   cvUrl: '',            // put the PDF in /public and set './luis-medina-cv.pdf'
   location: { en: 'Lima, Peru', es: 'Lima, Perú' },
 };

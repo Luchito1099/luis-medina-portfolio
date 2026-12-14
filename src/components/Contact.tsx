@@ -43,7 +43,7 @@ export function Contact() {
             {!site.email && links.length === 0 && <p className="text-sm text-on-navy-muted">{t.contact.pending}</p>}
           </div>
         </div>
-        <form onSubmit={onSubmit} noValidate className="self-start rounded-pane bg-on-navy/5 p-5 ring-1 ring-on-navy/15 sm:p-7">
+        {site.email && <form onSubmit={onSubmit} noValidate className="self-start rounded-pane bg-on-navy/5 p-5 ring-1 ring-on-navy/15 sm:p-7">
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="text-sm font-medium">{t.contact.name}<input className={field} value={form.name} onChange={set('name')} autoComplete="name" required /></label>
             <label className="text-sm font-medium">{t.contact.email}<input className={field} type="email" value={form.email} onChange={set('email')} autoComplete="email" required /></label>
@@ -65,7 +65,7 @@ export function Contact() {
               </div>
             )}
           </div>
-        </form>
+        </form>}
       </div>
       <footer className="flex flex-col gap-3 pb-4 pt-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p><span className="text-ink"><Logo short /></span><span className="ml-2">{t.intro.tagline}</span></p>
