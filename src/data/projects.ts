@@ -86,6 +86,112 @@ const L = (es: string, en: string): Localized => ({ es, en });
 
 export const projects: Project[] = [
   {
+    id: 'ecommerce-automation',
+    name: L('Plataforma de Ventas con IA para E-commerce', 'AI Sales Platform for E-commerce'),
+    category: L('Automatización, IA y Software', 'Automation, AI & Software'),
+    status: 'implemented',
+    build: 'ai-led',
+    disciplines: ['automation', 'software', 'data', 'ai'],
+    description: L(
+      'La plataforma de mi tienda online: la IA responde y vende por WhatsApp, los pedidos web se confirman con un clic, las guías de envío llegan solas a cada cliente y la rentabilidad de la publicidad se ve en el día.',
+      'The platform behind my online store: AI answers and sells on WhatsApp, web orders are confirmed in one click, shipping slips reach each customer on their own, and ad profitability shows up the same day.',
+    ),
+    before: {
+      big: L('+2.500 chats', '2,500+ chats'),
+      text: L('al mes. La vendedora no alcanzaba a responder ni a hacer seguimiento a todos.', 'a month. The sales rep could not answer or follow up on all of them.'),
+    },
+    after: {
+      big: L('~60 chats', '~60 chats'),
+      text: L('al mes los atiende la vendedora. El resto lo responde y lo vende la IA, también de madrugada.', 'a month go to the sales rep. AI answers and sells the rest, even at night.'),
+    },
+    problem: L(
+      'Llegaban más mensajes de los que la vendedora podía responder y seguir. Además, confirmar pedidos web, mandar guías de envío, medir la publicidad y contar el stock se hacía a mano.',
+      'More messages came in than the sales rep could answer and follow up. On top of that, confirming web orders, sending shipping slips, measuring ads and counting stock were done by hand.',
+    ),
+    challenges: [
+      L('No todos los chats se respondían ni tenían seguimiento: se perdían ventas y tiempo.', 'Not every chat got an answer or a follow-up: sales and time were lost.'),
+      L('Los pedidos web necesitan llamada y confirmación. Llamar desde la plataforma exige un permiso de cada cliente, y muchos no lo aceptan.', 'Web orders need a call and a confirmation. Calling from the platform requires each customer’s permission, and many do not accept it.'),
+      L('Cada guía de envío era una captura: tomarla, subirla, elegirla y mandarla cliente por cliente, y además seguir quién faltaba pagar.', 'Each shipping slip was a screenshot: take it, upload it, pick it and send it customer by customer, while tracking who still owed money.'),
+      L('Saber si la publicidad era rentable obligaba a contar pedidos y cruzarlos con el gasto a mano. Se reaccionaba tarde.', 'Knowing whether ads paid off meant counting orders and matching them with spend by hand. Reactions came late.'),
+      L('No se sabía cuánto stock había.', 'Nobody knew how much stock there was.'),
+    ],
+    solution: L(
+      'Una plataforma propia que conecta WhatsApp, la tienda web, la agencia de envíos, la publicidad de Meta y el almacén. La IA atiende los chats y la vendedora solo entra en las preguntas complejas.',
+      'An in-house platform that connects WhatsApp, the web store, the shipping agency, Meta ads and the warehouse. AI handles the chats and the sales rep only steps in on complex questions.',
+    ),
+    fronts: [
+      {
+        name: L('Venta', 'Sales'),
+        text: L('Del primer mensaje al pedido confirmado.', 'From the first message to the confirmed order.'),
+        solutions: [
+          {
+            id: 'whatsapp-sales-bot', name: L('IA que responde y vende por WhatsApp', 'AI that answers and sells on WhatsApp'),
+            disciplines: ['ai', 'automation'], status: 'implemented', build: 'ai-led',
+            before: L('Más de 2.500 chats al mes, y no todos se respondían ni tenían seguimiento.', 'Over 2,500 chats a month, and not all of them got an answer or a follow-up.'),
+            after: L('La IA responde, hace el seguimiento y cierra pedidos, también a las 4 a. m. La vendedora atiende unos 60 chats al mes.', 'AI answers, follows up and closes orders, even at 4 a.m. The sales rep handles about 60 chats a month.'),
+          },
+          {
+            id: 'web-order-extension', name: L('Extensión para confirmar pedidos web', 'Web order confirmation extension'),
+            disciplines: ['software', 'automation'], status: 'implemented', build: 'ai-led',
+            before: L('Cada pedido web: escribir el mensaje, pasar los datos, llamar y registrar el pedido a mano.', 'Each web order: write the message, copy the details, call and record the order by hand.'),
+            after: L('Dentro de WhatsApp Web, con un clic se envía el mensaje y los datos del cliente, se llama y se crea el pedido.', 'Inside WhatsApp Web, one click sends the message and the customer details, places the call and creates the order.'),
+          },
+        ],
+      },
+      {
+        name: L('Envíos', 'Shipping'),
+        text: L('Lo que pasa después de la venta.', 'What happens after the sale.'),
+        solutions: [
+          {
+            id: 'courier-tracking', name: L('Rastreo y guías de envío en un clic', 'One-click tracking and shipping slips'),
+            disciplines: ['automation'], status: 'implemented', build: 'ai-led',
+            before: L('Capturar cada guía, subirla y mandarla cliente por cliente, y seguir quién faltaba pagar.', 'Screenshot each slip, upload it and send it customer by customer, while tracking who still owed money.'),
+            after: L('Un scraper trae cada envío con su guía y su clave, y un botón manda todas las guías a sus clientes.', 'A scraper brings in every shipment with its slip and pickup code, and one button sends every slip to its customer.'),
+          },
+        ],
+      },
+      {
+        name: L('Control', 'Control'),
+        text: L('Saber cuánto se gana y con qué se cuenta.', 'Knowing what you earn and what you have.'),
+        solutions: [
+          {
+            id: 'ad-profitability', name: L('Rentabilidad de la publicidad en el día', 'Same-day ad profitability'),
+            disciplines: ['data'], status: 'implemented', build: 'ai-led',
+            before: L('Contar pedidos y cruzarlos con el gasto a mano. Se reaccionaba tarde.', 'Count orders and match them with spend by hand. Reactions came late.'),
+            after: L('El gasto de Meta llega cada 15 minutos, se compara con las ventas reales y avisa si el costo por pedido pasa la meta.', 'Meta spend arrives every 15 minutes, is compared with real sales, and an alert fires when cost per order goes over target.'),
+          },
+          {
+            id: 'warehouse-stock', name: L('Almacén y stock', 'Warehouse and stock'),
+            disciplines: ['software'], status: 'implemented', build: 'ai-led',
+            before: L('No se sabía cuánto stock había.', 'Nobody knew how much stock there was.'),
+            after: L('Una sección de almacén donde el stock se valida.', 'A warehouse section where stock is checked.'),
+          },
+        ],
+      },
+    ],
+    howItWorks: [
+      L('Llega un mensaje → la IA responde, hace seguimiento y registra el pedido.', 'A message arrives → AI answers, follows up and records the order.'),
+      L('Pregunta compleja → pasa a la vendedora.', 'Complex question → it goes to the sales rep.'),
+      L('Pedido web → en WhatsApp Web, la extensión envía el mensaje, llama y crea el pedido con un clic. Se llama desde WhatsApp normal porque llamar desde la plataforma exige un permiso que muchos clientes no dan, y el trato es más humano.', 'Web order → in WhatsApp Web, the extension sends the message, calls and creates the order in one click. Calls go through regular WhatsApp because calling from the platform needs a permission many customers refuse, and it feels more human.'),
+      L('Scraper → lee la plataforma de la agencia de envíos: pedidos nuevos y antiguos, guía y clave de entrega.', 'Scraper → reads the shipping agency’s platform: new and old orders, slip and pickup code.'),
+      L('Cada envío se vincula a su chat → un botón actualiza el rastreo y manda todas las guías.', 'Each shipment is linked to its chat → one button refreshes tracking and sends every slip.'),
+      L('El rastreo tiene dos versiones: 100 % en línea, que usa un proxy nacional y por eso tiene costo, y una app de PC, que no lo tiene.', 'Tracking comes in two versions: fully online, which uses a local proxy and therefore costs money, and a desktop app, which does not.'),
+      L('API de Meta cada 15 min → gasto contra ventas reales → métricas por anuncio y aviso si el costo por pedido pasa la meta.', 'Meta API every 15 min → spend vs real sales → metrics per ad and an alert when cost per order goes over target.'),
+    ],
+    role: L(
+      'Definí el problema y la solución de cada pieza, diseñé la arquitectura y el modelo de datos, dirigí a los agentes de IA que escribieron el código y revisé y probé el resultado antes de usarlo en la tienda.',
+      'I defined the problem and the solution for each piece, designed the architecture and the data model, directed the AI agents that wrote the code, and reviewed and tested the result before using it in the store.',
+    ),
+    results: [
+      L('De más de 2.500 chats al mes, la vendedora atiende unos 60.', 'Out of 2,500+ chats a month, the sales rep handles about 60.'),
+      L('La IA vende sola, también de madrugada: entran pedidos a las 4 a. m.', 'AI sells on its own, even at night: orders come in at 4 a.m.'),
+      L('Las guías llegan a todos los clientes con un botón, sin capturas.', 'Slips reach every customer with one button, no screenshots.'),
+      L('La rentabilidad de cada anuncio se ve en el día, no al cierre del mes.', 'Each ad’s profitability shows up the same day, not at month end.'),
+    ],
+    tech: ['Python', 'Django', 'WhatsApp Cloud API', 'Meta Marketing API', 'LLMs', 'Playwright', 'Chrome Extension', 'Electron'],
+    github: '', live: '',
+  },
+  {
     id: 'distribution-forecast',
     name: L('Seguimiento y Proyección de Distribución', 'Distribution KPI Tracking & Forecast'),
     category: L('Datos e Inteligencia de Negocios', 'Data & Business Intelligence'),
@@ -300,105 +406,6 @@ export const projects: Project[] = [
       'It worked 100%, but was dropped because Telegram was not an approved business channel. Lesson: confirm the approved channel before building. The next version goes through email or Teams.',
     ),
     tech: ['SQL', 'Databricks', 'Telegram'],
-    github: '', live: '',
-  },
-  {
-    id: 'ecommerce-automation',
-    name: L('Automatización de E-commerce', 'E-commerce Automation'),
-    category: L('Automatización y Software', 'Automation & Software'),
-    status: 'implemented',
-    build: 'ai-led',
-    disciplines: ['automation', 'software', 'data', 'ai'],
-    description: L(
-      'Un ecosistema de automatización diseñado para conectar las operaciones de e-commerce, el procesamiento de datos, los reportes y los flujos operativos.',
-      'An automation ecosystem designed to connect e-commerce operations, data processing, reporting and operational workflows.',
-    ),
-    before: {
-      big: L('A mano', 'By hand'),
-      text: L(
-        'Pedidos, envíos y reportes en herramientas distintas. Mover los datos a mano entre ellas retrasa el despacho.',
-        'Orders, shipping and reports in different tools. Moving data between them by hand slows down fulfilment.',
-      ),
-    },
-    after: {
-      big: L('7 soluciones', '7 solutions'),
-      text: L('conectadas en un mismo sistema, para que cada pedido avance sin volver a digitarlo.', 'connected in one system, so each order moves forward without retyping.'),
-    },
-    problem: L(
-      'Los pedidos, los envíos y los reportes ocurren en herramientas distintas, y mover los datos a mano entre ellas retrasa el despacho.',
-      'Orders, shipping and reporting each happen in a different tool, and moving data between them by hand slows down fulfilment.',
-    ),
-    solution: L(
-      'Flujos y servicios en Python conectan la tienda, el chat de ventas, el registro de pedidos y la capa de reportes, para que cada pedido avance sin volver a digitarlo.',
-      'Python workflows and services connect the store, the sales chat, the order records and the reporting layer, so each order moves forward without retyping.',
-    ),
-    fronts: [
-      {
-        name: L('Venta', 'Sales'),
-        text: L('Lo que pasa en el chat, desde el primer mensaje hasta el pedido confirmado.', 'What happens in the chat, from the first message to the confirmed order.'),
-        solutions: [
-          {
-            id: 'whatsapp-sales-bot', name: L('Bot vendedor por WhatsApp', 'WhatsApp sales bot'),
-            disciplines: ['ai'], status: 'implemented', build: 'ai-led',
-            before: L('Cada consulta dependía de que alguien estuviera libre para responder.', 'Every question depended on someone being free to answer.'),
-            after: L('La IA resuelve dudas y cierra el pedido en el mismo chat.', 'AI answers questions and closes the order in the same chat.'),
-          },
-          {
-            id: 'message-ab-lab', name: L('Laboratorio A/B de mensajes', 'Message A/B lab'),
-            disciplines: ['data'], status: 'implemented', build: 'ai-led',
-            before: L('La bienvenida y el seguimiento se elegían a ojo.', 'Welcome and follow-up messages were picked by gut feeling.'),
-            after: L('Duelos de mensajes con panel de rendimiento y ganador declarado.', 'Message duels with a performance panel and a declared winner.'),
-          },
-        ],
-      },
-      {
-        name: L('Operación', 'Operations'),
-        text: L('Lo que pasa después del sí: registrar, despachar y facturar.', 'What happens after the yes: record, ship and invoice.'),
-        solutions: [
-          {
-            id: 'multi-business-orders', name: L('Panel de pedidos multi-negocio', 'Multi-business order panel'),
-            disciplines: ['software'], status: 'implemented', build: 'ai-led',
-            before: L('Pedidos repartidos entre hojas de cálculo y chats.', 'Orders scattered across spreadsheets and chats.'),
-            after: L('Un solo panel web, con los datos de cada negocio aislados.', 'One web panel, with each business’s data kept separate.'),
-          },
-          {
-            id: 'batch-receipts', name: L('Emisión de boletas en lote', 'Batch receipt issuing'),
-            disciplines: ['automation'], status: 'implemented', build: 'ai-led',
-            before: L('Una boleta a la vez, a mano, en el portal de SUNAT.', 'One receipt at a time, by hand, on the tax authority (SUNAT) portal.'),
-            after: L('103 boletas por corrida, leídas de un Excel de pedidos.', '103 receipts per run, read from an orders spreadsheet.'),
-          },
-        ],
-      },
-      {
-        name: L('Inteligencia', 'Intelligence'),
-        text: L('Lo que permite saber qué funciona y por qué.', 'What tells you what works and why.'),
-        solutions: [
-          {
-            id: 'sales-attribution', name: L('Atribución de ventas', 'Sales attribution'),
-            disciplines: ['data'], status: 'building', build: 'ai-led',
-            before: L('No se sabía de qué anuncio venía cada pedido.', 'Nobody knew which ad each order came from.'),
-            after: L('Cadena campaña → anuncio → chat → pedido, sellada al crear el pedido.', 'Campaign → ad → chat → order chain, stamped when the order is created.'),
-          },
-          {
-            id: 'ai-traces', name: L('Trazas de la IA', 'AI traces'),
-            disciplines: ['ai', 'data'], status: 'implemented', build: 'ai-led',
-            before: L('Tres bugs críticos del bot que nadie veía.', 'Three critical bot bugs nobody could see.'),
-            after: L('65 conversaciones reales trazadas paso a paso; los tres, corregidos.', '65 real conversations traced step by step; all three fixed.'),
-          },
-          {
-            id: 'business-chat-query', name: L('Consulta del negocio por chat', 'Ask the business by chat'),
-            disciplines: ['ai', 'software'], status: 'implemented', build: 'ai-led',
-            before: L('Abrir el panel y buscar cada número.', 'Open the panel and look up every number.'),
-            after: L('Se le pregunta al negocio desde un asistente de IA, vía MCP.', 'You ask the business from an AI assistant, through MCP.'),
-          },
-        ],
-      },
-    ],
-    role: L(
-      'Definí el problema y la solución de cada pieza, diseñé la arquitectura y el modelo de datos, dirigí a los agentes de IA que escribieron el código y revisé y probé el resultado antes de llevarlo a producción.',
-      'I defined the problem and the solution for each piece, designed the architecture and the data model, directed the AI agents that wrote the code, and reviewed and tested the result before it went to production.',
-    ),
-    tech: ['Python', 'Django', 'n8n', 'APIs', 'LLMs', 'Excel', 'WooCommerce'],
     github: '', live: '',
   },
   {
